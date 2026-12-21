@@ -179,7 +179,7 @@ LOGGING = {
     },
     # Defines which application logs should be captured
     'loggers' : {
-        'djang0':{
+        'django':{
             'handlers' : ['console',],
             # Specifies the minimum logging level.
             'level' : 'INFO' , 
