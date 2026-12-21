@@ -191,10 +191,16 @@ LOGGING = {
 import sentry_sdk
 from sentry_sdk.integrations.logging import LoggingIntegration
 
+import sentry_sdk
+from sentry_sdk.integrations.logging import LoggingIntegration
+
 sentry_sdk.init(
-    dsn="https://1d404f89e6a1475f45afcc6334c36010@o4512633035096065.ingest.us.sentry.io/4512633042042880",
+    dsn=os.environ.get('SENTRY_DSN'),
     integrations=[
-        LoggingIntegration(level=logging.INFO , event_level=logging.ERROR)
+        LoggingIntegration(
+            level=logging.INFO,
+            event_level=logging.ERROR
+        )
     ],
 )
 
